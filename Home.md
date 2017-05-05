@@ -4,6 +4,7 @@
 Then talk about recieving the data, bluetooth controls, and driving methods. from old wiki is where you can get all that
 
 Then discuss the self driving algorithm
+Also discuss the sender module
 
 
 
