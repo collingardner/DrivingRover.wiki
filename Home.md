@@ -5,7 +5,60 @@ The goal for this project was to build a self driving rover.  It also has blueto
 ## Detailed Description
 The bluetooth chip enables the rover to be remote controlled by a phone app.  Once the self driving button is pressed on the controller, the rover starts traveling on its own. The rover has 3 ultrasonic sensors on what, one on the front, and two on either side of it.  The rover travels in a straight path on its own.  When an object is detected by it, it either turns left or right depending on what the side sensors detect, and how close an object is.  If there is only an object in front of the rover, its default to navigate around the object is right.  While navigating around the object, the rover will still check the data from the sensors to ensure it takes a collision free route around the object. A rover kit was used to create the vehicle. This included a rover shield to operate the 2 tracks that were powered by 2 DC motors. The kit also consisted of a chassis and base that housed the Arduino.  The front ultrasonic sensor was also connected to that Arduino.  After that I ran out of pins to use on the first Arduino Uno due to the rovershield, bluetooth module, and ultrasonic sensor.  So I used another Arduino Uno to connect the remaining Ultrasonic Sensors too.  This Arduino then sent its data collected from the sensors through a wire connection to the other Arduino.  This Arduino is programmed with the [Sender.ino](https://github.com/collingardner/DrivingRover/blob/master/Sender.ino).  It takes the data, and sends it byte by byte through pins A4 and A5 to the other Arduino.  
 
+# The Chips
+## **Bluefruit LE UART Friend**
+![](https://github.com/collingardner/RoverProject/blob/master/Pictures/bluetoothchip.jpg?raw=true)
+* Created by: Adafruit
+* Cost: $17.50
+* Operates at 5V
+* 6 pins
 
+* VIN: for power supply. Connected to 5V pin on the Arduino Board
+* GND: The common GND pin for power and logic.  Connected to GND pin on the Arduino Board
+* TXO: This is the UART Transmit pin out of the breakout. Connected to Pin 11 on the Arduino Board. 
+* RXI: This is the UART Receive pint into the breakout. Connected to Pin 10 on the Arduino Board.
+* CTS: Clear to Send hardware flow control pin into the breakout. Connected to Pin 12 on the Arduino Board.  This pin is used to send dtat back the microcontroller over the TXO pin
+* RTS: Read to Send flow control pin out of the module. Connected to Pin 4 on the Arduino Board.
+* MOD: Mode selection. The Bluefruit has two modes Command and Data. Connected to Pin 13 on the Arduino Board. This project only has the chip in command mode
+* DFU:  This is for the firmware update of the chip.  This project does not use this pin
+* IOS and Andriod apps to use with it
+This chip is used in the project to get the users input for the controls.  The Adafruit IOS app is used to get the users input.  I used code from the controller library in my module.  This helped to easily interface the bluetooth chip to the Arduino.  The code borrowed sets up the chip with the Arduino, and allows devices to detect it and connect with it.  Once connected, I use the portion of the controller code that waits for the packets to be sent from the application via the Controller mode in the app.  This allows the rover to be driving, speeds to be changed, and set it into self driving mode  I also borrowed some code from the bleuart_cmdmode library.  With this, I was able to send messages to the device connected to the bluetooth chip when the device was using the UART mode of the application.  This gives the user feedback on why the vehicle stopped. Notifying them they avoided a collision, and what the controls are to continue operating it. 
+
+![](https://github.com/collingardner/RoverProject/blob/master/Pictures/bluetoothschematic.png?raw=true)
+***
+
+## **HC-SRO4 Ultrasonic Ranging Sensor**
+![](https://github.com/collingardner/RoverProject/blob/master/Pictures/HC-SR04-Ultrasonic-Sensor.jpg?raw=true)
+* Cost: $2.99
+* Created by: Banana Robotics
+* Operates at 5V
+* Range from 3 cm - 4m
+* Accurate within 3mm
+* 4 Pins
+* VCC - for power supply. Connected to 5V pin on the Arduino Board
+* GND: The common GND pin for power and logic.  Connected to GND pin on the Arduino Board
+* Echo- The signal that receives the returned radio wave from the sensor after it is deflected from an object. Connected to Pin 3 on the Arduino board
+* Trig -The signal that sends out the radio wave from the sensor. Connected to Pin 2 on the Arduino board 
+This chip is used in the project to detect objects for object collision.  It operates when the vehicle is in selfdriving mode, after the user has pressed button 3 in the controller mode of the app.  If an object is detected within 10 cm in front of the rover, it tells the rovershield to stop.  The chip works by sending a radio wave from one of the sensors on front of it, and then other sensor waits for the radio wave to be deflected.  A calculation is then done to determine the distance of the objects in cm.   I used and modified some code from a library to use the sensor in my project. 
+
+![](https://github.com/collingardner/RoverProject/blob/master/Pictures/ultrasonic%20sensor%20sch.png?raw=true)
+***
+
+## **DFRobotShop Rover Mobile Robot Shield**
+![](https://github.com/collingardner/RoverProject/blob/master/Pictures/rovershield.jpg?raw=true)
+* Created by: Robotshop
+* Cost: $34.99
+* Includes on board 3.7V Lipo charger, On/Off Switch, XBee headers, IR receiver
+* Arduino Shield-compatible
+* The project uses 4 pins
+* Pin 5 = Right Motor Pin.  For Speed control
+* Pin 6 = Left Motor Pin.  For Speed control
+* Pin 7 = Right Direction Pin. For Direction Control
+* Pin 8 = Left Direction Pin. For Direction Control
+* Pin 9 - IR Receiver Pin.  This is not used in this project. 
+The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered using a 3.7 LiPo battery, and also an onboard charger for that battery. It charges via micro USB. The shield allows for control of two small, low voltage gear motors. These motors give full control over speed and direction.  These power the twin motor gear box, which in turn powers the rubber tracks.  The Arduino is housed in a the rover's frame.  DFRobot shop provided a very basic library for the rover to drive forward at full speed.  Using this libary, I created driving methods for the rover to drive forward, reverse, turn left, turn right, and stop.  I also was able to give the rover 2 operating speeds. 
+
+# The Circuit
 
 # Welcome to the DrivingRover wiki!
 # Talk about sender code, basically gets distance from distance sensor, then sending the data, and packing it
