@@ -59,6 +59,8 @@ This chip is used in the project to detect objects for object collision.  It ope
 The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered using a 3.7 LiPo battery, and also an onboard charger for that battery. It charges via micro USB. The shield allows for control of two small, low voltage gear motors. These motors give full control over speed and direction.  These power the twin motor gear box, which in turn powers the rubber tracks.  The Arduino is housed in a the rover's frame.  DFRobot shop provided a very basic library for the rover to drive forward at full speed.  Using this libary, I created driving methods for the rover to drive forward, reverse, turn left, turn right, and stop.  I also was able to give the rover 2 operating speeds. 
 
 # The Circuit
+![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/AllTheParts.PNG)
+
 
 # Welcome to the DrivingRover wiki!
 # Talk about sender code, basically gets distance from distance sensor, then sending the data, and packing it
