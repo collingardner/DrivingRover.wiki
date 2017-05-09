@@ -59,7 +59,7 @@ The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered 
 
 # The Circuit
 ![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/AllTheParts.PNG)
-Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3, and 4 and 5, respectively.    
+Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3, and 4 and 5, respectively.  Then pins A4 and A5 were used in wire connection to allow the data to be sent from the one Arduino to the other.  This Ardiuno was powered by a 9 volt battery, while the Rover's Arduino was powered by a 3.7 V Lipo Battery. 
 
 
 # Welcome to the DrivingRover wiki!
