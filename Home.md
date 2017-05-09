@@ -22,8 +22,7 @@ The bluetooth chip enables the rover to be remote controlled by a phone app.  On
 * MOD: Mode selection. The Bluefruit has two modes Command and Data. Connected to Pin 13 on the Arduino Board. This project only has the chip in command mode
 * DFU:  This is for the firmware update of the chip.  This project does not use this pin
 * IOS and Andriod apps to use with it
-This chip is used in the project to get the users input for the controls.  The Adafruit IOS app is used to get the users input.  I used code from the controller library in my module.  This helped to easily interface the bluetooth chip to the Arduino.  The code borrowed sets up the chip with the Arduino, and allows devices to detect it and connect with it.  Once connected, I use the portion of the controller code that waits for the packets to be sent from the application via the Controller mode in the app.  This allows the rover to be driving, speeds to be changed, and set it into self driving mode  I also borrowed some code from the bleuart_cmdmode library.  With this, I was able to send messages to the device connected to the bluetooth chip when the device was using the UART mode of the application.  This gives the user feedback on why the vehicle stopped. Notifying them they avoided a collision, and what the controls are to continue operating it. 
-
+This chip is used in the project to get the users input for the controls.  The Adafruit IOS app is used to get the users input.  I used code from the controller library in my module.  This helped to easily interface the bluetooth chip to the Arduino.  The code borrowed sets up the chip with the Arduino, and allows devices to detect it and connect with it.  Once connected, I use the portion of the controller code that waits for the packets to be sent from the application via the Controller mode in the app.  This allows the rover to be driving, speeds to be changed, and set it into self driving mode  
 ![](https://github.com/collingardner/RoverProject/blob/master/Pictures/bluetoothschematic.png?raw=true)
 ***
 
@@ -60,6 +59,7 @@ The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered 
 
 # The Circuit
 ![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/AllTheParts.PNG)
+Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3, and 4 and 5, respectively.    
 
 
 # Welcome to the DrivingRover wiki!
