@@ -1,3 +1,4 @@
+![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/Rover11.JPG)
 # The Idea
 ## Overview
 The goal for this project was to build a self driving rover.  It also has bluetooth controls, but I wanted to be able to use multiple ultrasonic sensors, and be able to self navigate.  It has an algorithm in it that avoids objects, and is able to navigate around them successfully.  After getting around the objects, it gets back on its original path.  The project uses 2 Arduino Unos and is coded in Arduino Language.  
@@ -91,6 +92,9 @@ There is an else if statement that checks for an object being on the left, that 
 I was successfully able to implement a self driving algorithm, and use 3 ultrasonic sensors together to navigate through various obstacles, and courses.  I also was able to get data from one Arduino to another Arduino using wire connection.  This process was not as easy as it looks.  I had to be careful I was getting all the correct data transferred, and had to correctly use the wire library to do so.  Below are videos of the demonstrations. 
 [Here](https://youtu.be/A7RMgG7P4Ng) is the first video of the Rover in action.  This is the default turn right, and navigating right around an object.  
 [Here](https://youtu.be/XFm46rDld4Q) is the other video of the Rover in action.  This is the turn left around an object, and it turning left around another object, where a third object like a foot gets in the way of it, and it has to immedietly turn right to navigate around it. 
+![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/Rover12.JPG)
+
+
 
 # Sources
 I borrowed the movement for the rover, and the distance calculation for the Ultrasonic Sensors from my [project](https://github.com/collingardner/RoverProject/)
