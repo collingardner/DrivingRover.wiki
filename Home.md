@@ -88,6 +88,7 @@ There is an else if statement that checks for an object being on the left, that 
 
 
 # Results and Video Demos
+[Here](https://youtu.be/A7RMgG7P4Ng) is the first video of the Rover in action. 
 
 # Sources
 I borrowed the movement for the rover, and the distance calculation for the Ultrasonic Sensors
