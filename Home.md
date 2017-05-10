@@ -62,16 +62,18 @@ The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered 
 Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3,and 4 and 5, respectively.  Then pins A4 and A5 were used in wire connection to allow the data to be sent from the one Arduino to the other.  This Ardiuno was powered by a 9 volt battery, while the Rover's Arduino was powered by a 3.7 V Lipo Battery. 
 
 # The Code
-## The Self Driving Algorithm
-This while loop, is the self driving loop.  The distance variable is the number in cm that is calculated by the front distance sensor.  When an object is detected within 10 cm in front of the rover, the conditional statements of what to do next take place.  If an object is not within 10 cm of the rover, then it keeps traveling forward in a straight direction at the same speed.  The distance sensor can sometimes return a negative number, thus ensuring that the distance is greater than zero.  SELF DRIVE 1 PIC HERE
-
-This is the conditional where an object is detected on the right and the rover needs to navigate around it.  It chooses the left path.  It calls the turnLeft, and forward methods with delays to give enough time for movement to happen.  The rover then ensures that there is enough room in front to navigate further around the initial object. 
-
-
-**## Ar**duino to Arduino Communication
+## Arduino to Arduino Communication
 ### Sender Arduino
 
 ### Receiver Ardiuno
+## The Self Driving Algorithm
+This while loop, is the self driving loop.  The distance variable is the number in cm that is calculated by the front distance sensor.  When an object is detected within 10 cm in front of the rover, the conditional statements of what to do next take place.  If an object is not within 10 cm of the rover, then it keeps traveling forward in a straight direction at the same speed.  The distance sensor can sometimes return a negative number, thus ensuring that the distance is greater than zero.  SELF DRIVE 1 PIC HERE
+
+This is the conditional where an object is detected on the right and the rover needs to navigate around it.  It chooses the left path.  It calls the turnLeft, and forward methods with delays to give enough time for movement to happen.  The rover then ensures that there is enough room in front to navigate further around the initial object. If not, the rover stops and turns back right.  It then uses the distance from the front ultrasonic sensor to determine  if the path is clear or not.  If not, the self driving mode is broken out of thus, allowing the user to gain back control of the vehicle via Bluetooth controls.  On line 186, is the else statement if the distance was not less than 20 once the rover turned left, and went forward briefly in attempt to navigate around the original object.  This else statement creates more clearance from the original object by traveling further ahead, and then turning right. If there is still an object in the way, line 194.  Then the rover goes out of self driving mode, allowing the user to take back control of it.  If that if statement is not true, the rover then turns right to start making its way back to its original course that it was traveling on.  If an object is detected on its way back to that original course, and the rover cannot turn left, the rover has to be put into user control.  Else, on line 212, the code allows the rover to make it back to its main course by going further forward then turning left back on its original course.
+
+There is an else if statement that checks for an object being on the left, that makes the rover use this same method of travel to navigate around the right side of an object.  The default case for these two conditionals statements is for the rover to use the same set of code and conditionals that the rover uses to travel around the right side of an object. 
+
+
 # Welcome to the DrivingRover wiki!
 # Talk about sender code, basically gets distance from distance sensor, then sending the data, and packing it
 
