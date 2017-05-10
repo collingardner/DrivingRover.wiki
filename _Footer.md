@@ -1,2 +1,2 @@
 Collin Gardner
-ECE 387, Miami Univeristy
+ECE 387, Miami University
