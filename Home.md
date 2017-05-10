@@ -59,11 +59,27 @@ The Rover Shield is used with a Rover kit.  It allows the Arduino to be powered 
 
 # The Circuit
 ![](https://github.com/collingardner/DrivingRover/blob/master/Pictures/AllTheParts.PNG)
-Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3, and 4 and 5, respectively.  Then pins A4 and A5 were used in wire connection to allow the data to be sent from the one Arduino to the other.  This Ardiuno was powered by a 9 volt battery, while the Rover's Arduino was powered by a 3.7 V Lipo Battery. 
+Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the Bluetooth shield uses pins 10-13 and 4.  The ultrasonic sensor uses pins 2 and 3.  The other Arduino has two Ultrasonic sensors connected to it in pins 2 and 3,and 4 and 5, respectively.  Then pins A4 and A5 were used in wire connection to allow the data to be sent from the one Arduino to the other.  This Ardiuno was powered by a 9 volt battery, while the Rover's Arduino was powered by a 3.7 V Lipo Battery. 
+
+# The Code
+## The Self Driving Algorithm
+This while loop, is the self driving loop.  The distance variable is the number in cm that is calculated by the front distance sensor.  When an object is detected within 10 cm in front of the rover, the conditional statements of what to do next take place.  If an object is not within 10 cm of the rover, then it keeps traveling forward in a straight direction at the same speed.  The distance sensor can sometimes return a negative number, thus ensuring that the distance is greater than zero.  SELF DRIVE 1 PIC HERE
+
+This is the conditional where an object is detected on the right and the rover needs to navigate around it.  It chooses the left path.  It calls the turnLeft, and forward methods with delays to give enough time for movement to happen.  The rover then ensures that there is enough room in front to navigate further around the initial object. 
 
 
+**## Ar**duino to Arduino Communication
+### Sender Arduino
+
+### Receiver Ardiuno
 # Welcome to the DrivingRover wiki!
 # Talk about sender code, basically gets distance from distance sensor, then sending the data, and packing it
+
+
+# Results and Video Demos
+
+# Sources
+I borrowed the movement for the rover, and the distance calculation for the Ultrasonic Sensors
 
 Then talk about recieving the data, bluetooth controls, and driving methods. from old wiki is where you can get all that
 
