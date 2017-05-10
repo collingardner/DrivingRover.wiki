@@ -64,6 +64,7 @@ Above is the schematic for the circuit.  The rover shield uses pins 5-9, and the
 # The Code
 ## Arduino to Arduino Communication
 ### Sender Arduino
+The [Sender.ino](https://github.com/collingardner/DrivingRover/blob/master/Sender.ino) file is programmed to the other Arduino that has the two ultrasonic sensors in it, and the 9 volt battery. This method is used to send the information for this Arduino to the rover connection over wire connection via pins A4 and A5.  The distances for the distances calculated in centimeters are saved to variables distanceR, distanceL, and distanceF for right, left, and front respectively.  These are calculated by using the code from my previous project.  The wire library and its methods are also used.  The wire transmission starts by first beginning the transmission to send to device 8, the other Arduino.  Then an R is written with the wire.  Using wire.write, writes strings or integers and automatically accounts for the bytes that need to be used to send those pieces of information.  The distance from the ultrasonic sensors as an integer is written to the wire.  Finally, the transmission is ended with wire.endTransmission(). A 100 ms is used to ensure the wire is given enough to account for its throughput for the data transmission.  This methodology is used to send all the distance data from the 3 sensors in a continuous sequence.  
 
 ### Receiver Ardiuno
 ## The Self Driving Algorithm
