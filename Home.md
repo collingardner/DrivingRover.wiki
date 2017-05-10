@@ -88,7 +88,8 @@ There is an else if statement that checks for an object being on the left, that 
 
 
 # Results and Video Demos
-[Here](https://youtu.be/A7RMgG7P4Ng) is the first video of the Rover in action. 
+[Here](https://youtu.be/A7RMgG7P4Ng) is the first video of the Rover in action.  This is the default turn right, and navigating right around an object.  
+[Here](https://youtu.be/XFm46rDld4Q) is the other video of the Rover in action.  This is the turn left around an object, and it turning left around another object, where a third object like a foot gets in the way of it, and it has to immedietly turn right to navigate around it. 
 
 # Sources
 I borrowed the movement for the rover, and the distance calculation for the Ultrasonic Sensors
